@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/build-apk.yml"
+      - "app/android/**"
+      - "app/lib/**"
+      - "app/pubspec.yaml"
+      - "app/pubspec.lock"
 
 permissions:
   contents: read
