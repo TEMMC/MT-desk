@@ -113,8 +113,13 @@ class X11ServerService : Service() {
         val appTmpDir = File(filesDir, "tmp").apply { mkdirs() }
         File(appTmpDir, ".X11-unix").mkdirs()
 
+        Os.chmod(appTmpDir.absolutePath, 0x1ed) // 0755; rootfs receives this directory via bind mount
+        val socketDir = File(appTmpDir, ".X11-unix")
+        socketDir.mkdirs()
+        Os.chmod(socketDir.absolutePath, 0x1ff) // 0777 so the chroot X11 clients can reach the Unix socket
         Os.setenv("TMPDIR", appTmpDir.absolutePath, true)
         Os.setenv("XDG_RUNTIME_DIR", appTmpDir.absolutePath, true)
+        Os.setenv("TERMUX_X11_DEBUG", "1", true)
         Os.setenv("PREFIX", File(filesDir, "usr").absolutePath, true)
         Os.setenv("HOME", filesDir.absolutePath, true)
 
