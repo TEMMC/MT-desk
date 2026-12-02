@@ -46,6 +46,7 @@ class X11ServerService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        CmdEntryPoint.initialize(this)
         serverThread = HandlerThread("X11Server")
         serverThread.start()
         serverHandler = Handler(serverThread.looper)
@@ -86,7 +87,7 @@ class X11ServerService : Service() {
                     startSucceeded = try {
                         configureEnvironment()
                         Log.i(TAG, "Starting native X server in pid=${android.os.Process.myPid()}")
-                        CmdEntryPoint.start(arrayOf(":0", "-nolock"))
+                        cmdEntryPoint.start(arrayOf(":0", "-nolock", "-legacy-drawing"))
                     } catch (error: Throwable) {
                         Log.e(TAG, "Native X server failed to start", error)
                         false
